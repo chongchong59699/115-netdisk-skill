@@ -143,7 +143,7 @@ Release 产物包括 Windows、macOS 和 Linux 的独立二进制。
 ├── install.py
 ├── cmd/
 │   └── 115-cookie-helper/
-│       └── master.go
+│       └── main.go
 └── .github/
     └── workflows/
         └── release.yml
