@@ -407,8 +407,11 @@ def print_client_summary(client):
 def print_item(item: dict):
     """格式化打印一个文件/文件夹条目。"""
     name = item.get('n') or item.get('name') or item.get('file_name') or '?'
-    if item.get('cid'):  # 文件夹
-        print(f"  📁 {name}/ ({item.get('fc', 0)} 项)")
-    else:  # 文件
-        size = format_size(item.get('s', 0))
+    # 115 的 fs_files_aps / fs_search 返回中，文件也会携带 cid（父目录 ID）；
+    # 有 fid（或 fc == 1）为文件，无 fid 且有 cid 为文件夹。
+    is_file = bool(item.get('fid') or item.get('file_id')) or str(item.get('fc', '')) == '1'
+    if not is_file and item.get('cid'):
+        print(f"  📁 {name}/ (ID: {item.get('cid')})")
+    else:
+        size = format_size(item.get('s') or item.get('size') or 0)
         print(f"  📄 {name} ({size})")

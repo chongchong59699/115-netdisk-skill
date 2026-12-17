@@ -362,7 +362,9 @@ client.clouddownload_task_add_url({"url": "magnet:?xt=urn:btih:xxx"})
 # 指定保存相对目录用 savepath；指定目录 ID 用 wp_path_id
 client.clouddownload_task_add_url({"url": "https://example.com/file.zip", "savepath": "downloads"})
 
-# 离线任务列表（payload 可传页码 int 或 {page, page_size, stat}）
+# 离线任务列表与配额（payload 可传页码 int 或 {page, page_size, stat}）
+# 注意：clouddownload_quota_info / clouddownload_quota_package_info / clouddownload_quota_package_array
+# 目前均会返回 undefined action!，查配额统一从 clouddownload_task_list() 的 quota / total 字段读取。
 tasks = client.clouddownload_task_list()  # tasks['quota'], tasks['total'], tasks['count'], tasks['tasks']
 
 # 离线下载目录
